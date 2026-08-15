@@ -59,9 +59,8 @@ description: |
   then `agent-browser install` to fetch Chrome for Testing. See the
   `.claude/skills/agent-browser/SKILL.md` skill for CLI reference.
 
-provider: claude
-model: sonnet
-
+provider: pi
+model: xai/grok-4.6
 nodes:
   # ═══════════════════════════════════════════════════════════════
   # PHASE 1: EXTRACT + HOLDOUT-SAFE CONTEXT FETCH
@@ -69,7 +68,8 @@ nodes:
 
   - id: extract-pr-number
     command: dark-factory-extract-pr-number
-    model: haiku
+    provider: pi
+    model: xai/grok-4.6
     allowed_tools: [Bash]
 
   - id: fetch-pr

@@ -1,0 +1,19 @@
+name: pi-grok-ping
+description: |
+  Use when: verifying this Dark Factory checkout can run Archon nodes on
+            Pi + xai/grok-4.6, the current local coding model.
+  Triggers: "ping grok", "test pi grok", "smoke test factory model".
+  Does: one tool-less AI node that must echo GROK_FACTORY_READY.
+  NOT for: implementing issues, reviewing PRs, or touching the app.
+
+provider: pi
+model: xai/grok-4.6
+
+nodes:
+  - id: ping
+    prompt: |
+      Reply with exactly this single line and nothing else:
+
+      GROK_FACTORY_READY
+    allowed_tools: []
+    timeout: 120000

@@ -23,7 +23,7 @@
 
 set -uo pipefail
 
-REPO="${FACTORY_REPO:-coleam00/dark-factory-experiment}"
+REPO="${FACTORY_REPO:-Morlock52/dark-factory-experiment}"
 KILL_FILE="${FACTORY_KILL_FILE:-${FACTORY_WORKDIR:-.}/.factory-stop}"
 STOP_LABEL="factory:stop"
 

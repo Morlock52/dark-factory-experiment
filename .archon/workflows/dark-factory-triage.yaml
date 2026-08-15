@@ -8,9 +8,8 @@ description: |
            verdicts only -- accept or reject. Ambiguous issues are rejected with an
            explanation; the human can reopen with more context if they disagree.
 
-provider: claude
-model: sonnet
-
+provider: pi
+model: xai/grok-4.6
 nodes:
   # --- Layer 0: parallel context gathering (no AI) ---
 
@@ -25,12 +24,12 @@ nodes:
       # calendar day. Excess issues are labeled `factory:rate-limited`
       # and skipped until the next UTC day, when stale labels are
       # removed and the excess is re-evaluated. The repository owner
-      # (coleam00) is exempt.
+      # (Morlock52) is exempt on this fork.
       #
       # Enforcement happens in three steps before the actual batch
       # fetch, so the classifier never sees rate-limited issues.
 
-      OWNER="coleam00"
+      OWNER="Morlock52"
       DAILY_CAP=3
       TODAY_UTC=$(date -u '+%Y-%m-%d')
 
@@ -121,7 +120,8 @@ nodes:
   - id: classify
     command: dark-factory-triage-classify
     depends_on: [fetch-issues, fetch-rules, fetch-open-prs]
-    model: sonnet
+    provider: pi
+    model: xai/grok-4.6
     allowed_tools: [Write]
 
   # --- Layer 2: apply decisions deterministically ---

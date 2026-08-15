@@ -23,9 +23,8 @@ description: |
   - All other nodes still reference the language-agnostic bundled `archon-*` commands.
     Fork them later if they drift.
 
-provider: claude
-model: sonnet
-
+provider: pi
+model: xai/grok-4.6
 nodes:
   # ═══════════════════════════════════════════════════════════════
   # PHASE 1: FETCH & CLASSIFY
@@ -50,7 +49,8 @@ nodes:
   - id: classify-issue
     command: dark-factory-classify-issue
     depends_on: [fetch-issue]
-    model: haiku
+    provider: pi
+    model: xai/grok-4.6
     allowed_tools: []
     output_format:
       type: object
@@ -172,7 +172,8 @@ nodes:
   - id: review-classify
     command: dark-factory-review-classify
     depends_on: [review-scope]
-    model: haiku
+    provider: pi
+    model: xai/grok-4.6
     allowed_tools: []
     context: fresh
     output_format:

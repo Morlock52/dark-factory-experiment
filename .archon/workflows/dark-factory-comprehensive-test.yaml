@@ -46,9 +46,8 @@ description: |
   grounded in its transcript and asserts the response cites it. Do NOT
   change this URL without updating both scenario command files together.
 
-provider: claude
-model: sonnet
-
+provider: pi
+model: xai/grok-4.6
 nodes:
   # =====================================================================
   # PHASE 1: SETUP - checkout main, install deps, start the app
